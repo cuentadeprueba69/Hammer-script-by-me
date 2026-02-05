@@ -1,0 +1,166 @@
+local Parent_5_upvr = script.Parent
+local var2_upvw = false
+local var3_upvw
+local var4_upvw
+local var5_upvw
+local var6_upvw
+function updateTarget() -- Line 18
+	--[[ Upvalues[3]:
+		[1]: var5_upvw (read and write)
+		[2]: var6_upvw (read and write)
+		[3]: Parent_5_upvr (readonly)
+	]]
+	if var5_upvw then
+		if not var6_upvw then
+			var6_upvw = Instance.new("Highlight")
+			var6_upvw.Name = "BlueHammerHighlight"
+			var6_upvw.DepthMode = Enum.HighlightDepthMode.Occluded
+			var6_upvw.OutlineTransparency = 0.2
+			var6_upvw.FillTransparency = 0.8
+			var6_upvw.Parent = Parent_5_upvr
+		end
+		var6_upvw.Adornee = var5_upvw
+	elseif var6_upvw then
+		var6_upvw:Destroy()
+		var6_upvw = nil
+	end
+end
+local var8_upvw = 0
+local ToolEvent_upvr = Parent_5_upvr:WaitForChild("ToolEvent")
+local Structure_upvr = workspace:WaitForChild("Structure")
+Parent_5_upvr.Equipped:Connect(function(arg1) -- Line 37
+	--[[ Upvalues[9]:
+		[1]: var2_upvw (read and write)
+		[2]: var8_upvw (read and write)
+		[3]: var3_upvw (read and write)
+		[4]: Parent_5_upvr (readonly)
+		[5]: ToolEvent_upvr (readonly)
+		[6]: var4_upvw (read and write)
+		[7]: var5_upvw (read and write)
+		[8]: var6_upvw (read and write)
+		[9]: Structure_upvr (readonly)
+	]]
+	if not arg1 then
+	else
+		var2_upvw = true
+		var8_upvw += 1
+		if var3_upvw then
+			var3_upvw:Disconnect()
+			var3_upvw = nil
+		end
+		var3_upvw = arg1.Button1Down:Connect(function() -- Line 47
+			--[[ Upvalues[4]:
+				[1]: var2_upvw (copied, read and write)
+				[2]: arg1 (readonly)
+				[3]: Parent_5_upvr (copied, readonly)
+				[4]: ToolEvent_upvr (copied, readonly)
+			]]
+			if var2_upvw and arg1 and Parent_5_upvr.Enabled then
+				ToolEvent_upvr:FireServer("BreakPart", arg1.Target)
+			end
+		end)
+		if var4_upvw then
+			var4_upvw:Disconnect()
+			var4_upvw = nil
+		end
+		if arg1 then
+			if Parent_5_upvr.Enabled then
+			else
+			end
+			arg1.Icon = "rbxasset://textures\\GunWaitCursor.png"
+		end
+		var4_upvw = Parent_5_upvr:GetPropertyChangedSignal("Enabled"):Connect(function() -- Line 57, Named "updateMouse"
+			--[[ Upvalues[2]:
+				[1]: arg1 (readonly)
+				[2]: Parent_5_upvr (copied, readonly)
+			]]
+			local var32
+			if arg1 then
+				if Parent_5_upvr.Enabled then
+					var32 = "rbxasset://textures\\GunCursor.png"
+				else
+					var32 = "rbxasset://textures\\GunWaitCursor.png"
+				end
+				arg1.Icon = var32
+			end
+		end)
+		while true do
+			local var33
+			if var8_upvw ~= var8_upvw then break end
+			if not arg1 then break end
+			if not var2_upvw then break end
+			local var34
+			local Target = arg1.Target
+			if Target then
+				local Parent_2 = Parent_5_upvr.Parent
+				if Parent_2 then
+					local HumanoidRootPart = Parent_2:FindFirstChild("HumanoidRootPart")
+					local class_Humanoid_3 = Parent_2:FindFirstChildOfClass("Humanoid")
+					if HumanoidRootPart and class_Humanoid_3 and 0 < class_Humanoid_3.Health and Target.Size.X < 30 and Target.Size.Y < 30 and Target.Size.Z < 30 then
+						var34 = Target
+						if (Target.Position - HumanoidRootPart.Position).magnitude > 15 then
+							var33 = false
+						else
+							var33 = true
+						end
+					end
+				end
+			end
+			if var34 ~= var5_upvw then
+				var5_upvw = var34
+				updateTarget()
+			end
+			local var39
+			if var6_upvw then
+				local var40 = var33
+				if var40 then
+					var40 = var5_upvw
+					if var40 then
+						var40 = var5_upvw.Parent
+						if var40 then
+							var40 = var5_upvw
+							var39 = Structure_upvr
+							var40 = var40:IsDescendantOf(var39)
+						end
+					end
+				end
+				local function INLINED_5() -- Internal function, doesn't exist in bytecode
+					var39 = Color3.new(0, 0.984314, 1)
+					return var39
+				end
+				if not var40 or not INLINED_5() then
+					var39 = Color3.new(0.164706, 0.184314, 0.227451)
+				end
+				var6_upvw.OutlineColor = var39
+				local function INLINED_6() -- Internal function, doesn't exist in bytecode
+					var39 = Color3.new(0.352941, 0.968627, 1)
+					return var39
+				end
+				if not var40 or not INLINED_6() then
+					var39 = Color3.new(0.278431, 0.313725, 0.384314)
+				end
+				var6_upvw.FillColor = var39
+			end
+			task.wait()
+		end
+	end
+end)
+Parent_5_upvr.Unequipped:Connect(function() -- Line 96
+	--[[ Upvalues[4]:
+		[1]: var2_upvw (read and write)
+		[2]: var3_upvw (read and write)
+		[3]: var4_upvw (read and write)
+		[4]: var5_upvw (read and write)
+	]]
+	var2_upvw = false
+	if var3_upvw then
+		var3_upvw:Disconnect()
+		var3_upvw = nil
+	end
+	if var4_upvw then
+		var4_upvw:Disconnect()
+		var4_upvw = nil
+	end
+	var5_upvw = nil
+	updateTarget()
+end)
